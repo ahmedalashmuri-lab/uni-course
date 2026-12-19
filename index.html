@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مواد دورة الحياة الجامعية</title>
+<meta name="claude:search" content="صفحة مواد مرافقة لمحاضرة عن الاستفادة من الحياة الجامعية للطلبة اليمنيين في ماليزيا، بالعربي والإنجليزي. فيها استبيان قصير باسم الطالب يطلّع له أيش يشتغل عليه، ورقتين تنحفظ كصور وتنطبع، كتب 4000 Essential English Words مع صوتياتها للتنزيل، جداول تمارين للجيم والبيت، خطة تخسيس وخطة زيادة وزن، حاسبة سعرات، سعرات أكلات شائعة في ماليزيا، وروابط للتواصل. صفحة بيضاء بلمسة خضراء تفتح من الجوال.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400..700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+:root {
+  /* layout: one white phone-width column in the style of a clean CV: small labels, hairline rules, soft grey tiles, one green accent */
+  color-scheme: light;
+  --bg: #FFFFFF;
+  --tile: #F4F4F1;
+  --line: #E2E2DD;
+  --ink: #1B1B1B;
+  --soft: #66665F;
+  --green: #3B7A57;
+  --warn: #B4581A;
+  --display: 'Readex Pro', Tahoma, sans-serif;
+  --body: 'IBM Plex Sans Arabic', Tahoma, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.75; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; } }
+a { color: var(--green); }
+:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+html[lang="ar"] .en, html[lang="en"] .ar { display: none !important; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 18px 72px; }
+
+header.top { padding: 24px 0 10px; display: flex; flex-direction: column; gap: 14px; }
+.toprow { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.logos { display: flex; align-items: center; gap: 14px; }
+.logos img { height: 58px; width: auto; }
+.logos i { width: 2px; height: 44px; background: var(--green); }
+.langbtn { background: var(--ink); color: #FFFFFF; border: 0; border-radius: 999px; padding: 8px 18px; font-family: var(--display); font-weight: 600; font-size: 15px; cursor: pointer; }
+.kicker { font-size: 13px; font-weight: 600; color: var(--soft); }
+h1 { font-family: var(--display); font-size: 34px; font-weight: 700; line-height: 1.45; margin: 0; text-wrap: balance; }
+h1 em { font-style: normal; color: var(--green); }
+
+nav.jump { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0; border-bottom: 1px solid var(--line); overflow-x: auto; }
+nav.jump div { display: flex; gap: 8px; width: max-content; }
+nav.jump a { text-decoration: none; color: var(--ink); background: var(--tile); padding: 6px 16px; border-radius: 999px; font-weight: 600; font-size: 15px; white-space: nowrap; }
+
+section { padding-top: 40px; display: flex; flex-direction: column; gap: 16px; }
+h2 { font-family: var(--display); font-size: 24px; font-weight: 700; line-height: 1.5; margin: 0; padding-bottom: 8px; border-bottom: 1px solid var(--line); text-wrap: balance; }
+h2 small { color: var(--green); font-size: 14px; font-weight: 600; display: block; }
+h3 { font-family: var(--display); font-size: 18px; font-weight: 600; line-height: 1.6; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+.lead { color: var(--soft); }
+.card { background: var(--tile); border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+.note { color: var(--soft); font-size: 15px; }
+ul, ol { margin: 0; padding-inline-start: 22px; display: flex; flex-direction: column; gap: 4px; }
+.stack { display: flex; flex-direction: column; gap: 14px; }
+
+/* survey */
+.who { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field { display: flex; flex-direction: column; gap: 4px; font-size: 15px; font-weight: 500; }
+.field input, .field select { background: #FFFFFF; color: var(--ink); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-family: var(--body); font-size: 16px; width: 100%; }
+.q { animation: in 0.35s both; }
+.q .area { color: var(--green); font-weight: 600; font-size: 13px; }
+.q .text { font-family: var(--display); font-weight: 600; font-size: 18px; line-height: 1.6; }
+.opts { display: flex; gap: 8px; flex-wrap: wrap; }
+.opts label { cursor: pointer; }
+.opts input { position: absolute; opacity: 0; }
+.opts span { display: inline-block; padding: 7px 18px; border-radius: 999px; border: 1px solid var(--line); background: #FFFFFF; font-weight: 600; font-size: 15px; }
+.opts input:checked + span { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+.opts input:focus-visible + span { outline: 3px solid var(--green); outline-offset: 2px; }
+.reply { border-radius: 14px; padding: 12px 14px; font-weight: 500; animation: in 0.35s both; }
+.reply.good { background: var(--green); color: #FFFFFF; }
+.reply.work { background: #FFFFFF; border: 1px solid var(--line); border-inline-start: 4px solid var(--warn); }
+.reply b { font-family: var(--display); }
+@keyframes in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.result { background: var(--ink); color: #FFFFFF; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 14px; }
+.result h3 { font-size: 22px; line-height: 1.6; }
+.result h3 em { font-style: normal; color: #8FD3A9; }
+.result .note { color: #C9C9C2; }
+.todo { display: flex; flex-direction: column; gap: 10px; }
+.todo div { background: #2A2A2A; border-radius: 14px; padding: 12px 14px; }
+.todo b { color: #8FD3A9; font-family: var(--display); display: block; }
+.done { color: #C9C9C2; font-size: 15px; }
+
+/* sheets */
+.sheets { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.sheets figure { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.sheets img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; }
+.sheets figcaption { font-size: 14px; color: var(--soft); }
+
+/* books */
+.books { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+.book { display: flex; flex-direction: column; gap: 8px; }
+.book img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); }
+.btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn { display: inline-block; text-decoration: none; background: var(--green); color: #FFFFFF; font-weight: 600; padding: 8px 16px; border-radius: 12px; font-size: 15px; border: 0; font-family: var(--body); cursor: pointer; text-align: center; }
+.btn.ghost { background: #FFFFFF; color: var(--green); border: 1px solid var(--green); }
+.book .btn { width: 100%; }
+
+/* tables */
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; font-variant-numeric: tabular-nums; }
+th, td { text-align: start; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--green); font-weight: 600; white-space: nowrap; font-size: 13px; }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.tabs button { background: #FFFFFF; color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 7px 16px; font-family: var(--body); font-weight: 600; font-size: 15px; cursor: pointer; }
+.tabs button[aria-pressed="true"] { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+[hidden] { display: none !important; }
+
+/* calculator */
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.out { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.stat { background: #FFFFFF; border-radius: 14px; padding: 12px 14px; }
+.stat.hot { background: var(--green); color: #FFFFFF; }
+.stat b { display: block; font-family: var(--display); font-size: 26px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 14px; color: var(--soft); }
+.stat.hot span { color: #DDEEE4; }
+dl { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+dt { font-family: var(--display); font-weight: 600; }
+dd { margin: 0; color: var(--soft); }
+.barpic img { width: 100%; height: auto; border-radius: 14px; display: block; }
+
+/* follow */
+.socials { display: flex; flex-wrap: wrap; gap: 10px; }
+.social { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); background: var(--tile); border: 1px solid var(--tile); border-radius: 14px; padding: 10px 16px; font-weight: 600; font-size: 16px; }
+.social svg { flex: none; }
+.q .social { align-self: flex-start; background: #FFFFFF; border-color: var(--line); }
+@media (max-width: 420px) { .who { grid-template-columns: 1fr; } h1 { font-size: 28px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="toprow">
+    <div class="logos">
+      <img src="logo.png" alt="شعار اتحاد الطلبة اليمنيين – ماليزيا، UniSIRAJ">
+      <i></i>
+      <img src="aiu.png" alt="شعار اتحاد الطلبة اليمنيين – ماليزيا، فرع AIU">
+    </div>
+    <button type="button" class="langbtn" id="langBtn" lang="en">English</button>
+  </div>
+  <p class="kicker"><span class="ar">مواد الدورة · أحمد عبدالرقيب الأشموري</span><span class="en">Course materials · Ahmed Abdulraqeb Alashmuri</span></p>
+  <h1><span class="ar">كيف تحقق أقصى استفادة من <em>حياتك الجامعية؟</em></span><span class="en">How to get the most out of <em>college</em></span></h1>
+</header>
+
+<nav class="jump" aria-label="Sections"><div>
+  <a href="#start"><span class="ar">وين أبدأ؟</span><span class="en">Where do I start?</span></a>
+  <a href="#sheets"><span class="ar">ورقتي</span><span class="en">My sheets</span></a>
+  <a href="#english"><span class="ar">الكتب</span><span class="en">Books</span></a>
+  <a href="#workout"><span class="ar">التمارين</span><span class="en">Workouts</span></a>
+  <a href="#plans"><span class="ar">تخسيس وزيادة وزن</span><span class="en">Lose or gain weight</span></a>
+  <a href="#calories"><span class="ar">السعرات</span><span class="en">Calories</span></a>
+  <a href="#food"><span class="ar">سعرات الأكل</span><span class="en">Food calories</span></a>
+  <a href="#bar"><span class="ar">بار البيت</span><span class="en">Home bar</span></a>
+  <a href="#follow"><span class="ar">تابعني</span><span class="en">Follow me</span></a>
+</div></nav>
+
+<!-- survey -->
+<section id="start">
+  <h2><small>01</small><span class="ar">وين أبدأ؟</span><span class="en">Where do I start?</span></h2>
+  <p class="lead"><span class="ar">اكتب اسمك وجاوب بصدق. دقيقتين وتطلع لك نتيجتك باسمك.</span><span class="en">Write your name and answer honestly. Two minutes, and your result shows up with your name on it.</span></p>
+  <div class="card">
+    <div class="who">
+      <label class="field"><span class="ar">اسمك الأول</span><span class="en">Your first name</span>
+        <input id="uName" type="text" autocomplete="given-name" maxlength="20"></label>
+      <label class="field"><span class="ar">الجنس</span><span class="en">Gender</span>
+        <select id="uSex"><option value="m">ذكر · Male</option><option value="f">أنثى · Female</option></select></label>
+    </div>
+  </div>
+  <div id="survey" class="stack"></div>
+  <div class="result" id="result" aria-live="polite"></div>
+</section>
+
+<!-- sheets -->
+<section id="sheets">
+  <h2><small>02</small><span class="ar">ورقتي</span><span class="en">My sheets</span></h2>
+  <p class="lead"><span class="ar">ورقتين باسمك تعلّقها قدام مكتبك: خطتك، وجدول تمارينك. كمّل الاستبيان والحاسبة أول، وبعدين اضغط الزر.</span><span class="en">Two sheets with your name to hang above your desk: your plan and your workout table. Finish the survey and the calculator first, then press the button.</span></p>
+  <div class="btns"><button type="button" class="btn" id="makeSheets"><span class="ar">جهّز ورقتي</span><span class="en">Make my sheets</span></button></div>
+  <p class="note" id="sheetsHint"></p>
+  <div class="sheets" id="sheetsOut" hidden>
+    <figure><img id="sheet1" alt="Plan sheet"><figcaption><span class="ar">الورقة 1: خطتي</span><span class="en">Sheet 1: My plan</span></figcaption><button type="button" class="btn dlbtn" data-sheet="1" hidden><span class="ar">نزّل الورقة</span><span class="en">Download</span></button></figure>
+    <figure><img id="sheet2" alt="Workout sheet"><figcaption><span class="ar">الورقة 2: تماريني</span><span class="en">Sheet 2: My workouts</span></figcaption><button type="button" class="btn dlbtn" data-sheet="2" hidden><span class="ar">نزّل الورقة</span><span class="en">Download</span></button></figure>
+  </div>
+</section>
+
+<!-- books -->
+<section id="english">
+  <h2><small>03</small>4000 Essential English Words</h2>
+  <p class="lead"><span class="ar">6 كتب متدرجة. لو مش متأكد من مستواك ابدأ من الأول. الصوتيات ملفات مضغوطة تفكها بعد التنزيل.</span><span class="en">Six graded books. Not sure of your level? Start with book 1. The audio comes as compressed files you unzip after downloading.</span></p>
+  <div class="books" id="books"></div>
+</section>
+
+<!-- workout -->
+<section id="workout">
+  <h2><small>04</small><span class="ar">جدول التمارين العام</span><span class="en">General workout plan</span></h2>
+  <p class="lead"><span class="ar">3 أيام في الأسبوع وبينها يوم راحة. أسبوع A ثم B ثم A، والأسبوع اللي بعده B ثم A ثم B.</span><span class="en">Three days a week with a rest day in between. One week A, B, A; the next week B, A, B.</span></p>
+  <div class="tabs" role="group" aria-label="Where">
+    <button type="button" id="tabGym" aria-pressed="true"><span class="ar">في الجيم</span><span class="en">At the gym</span></button>
+    <button type="button" id="tabHome" aria-pressed="false"><span class="ar">في البيت بالبار</span><span class="en">At home with a bar</span></button>
+  </div>
+  <div id="gym" class="stack"></div>
+  <div id="home" class="stack" hidden></div>
+  <div class="card">
+    <h3><span class="ar">كيف تمشي عليه</span><span class="en">How to follow it</span></h3>
+    <ul class="ar">
+      <li>سخّن 5 دقايق قبل، وابدأ كل تمرين بجولة خفيفة.</li>
+      <li>لما توصل أعلى عدد في كل الجولات، زد الوزن شوي في المرة الجاية.</li>
+      <li>الحركة الصح أهم من الوزن الثقيل. لو حسيت ألم حاد، وقّف.</li>
+      <li>ما تقدر تسوي عقلة وحدة؟ اطلع بكرسي ونزّل نفسك ببطء 5 ثواني، 5 مرات × 3 جولات.</li>
+    </ul>
+    <ul class="en">
+      <li>Warm up for 5 minutes, and start every exercise with a light set.</li>
+      <li>Once you hit the top of the rep range on every set, add a little weight next time.</li>
+      <li>Good form matters more than heavy weight. Stop if you feel sharp pain.</li>
+      <li>Can't do one pull-up yet? Step up on a chair and lower yourself slowly over 5 seconds, 5 reps × 3 sets.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- plans -->
+<section id="plans">
+  <h2><small>05</small><span class="ar">تخسيس أو زيادة وزن</span><span class="en">Lose or gain weight</span></h2>
+  <p class="lead"><span class="ar">التمرين نفسه في الحالتين. اللي يتغير هو كم تاكل.</span><span class="en">The training is the same either way. What changes is how much you eat.</span></p>
+  <div class="tabs" role="group" aria-label="Goal">
+    <button type="button" id="tabCut" aria-pressed="true"><span class="ar">أشتي أنحف</span><span class="en">I want to lose weight</span></button>
+    <button type="button" id="tabBulk" aria-pressed="false"><span class="ar">أشتي أزيد وزن</span><span class="en">I want to gain weight</span></button>
+  </div>
+
+  <div id="cut" class="stack">
+    <div class="card ar">
+      <h3>خطة التخسيس</h3>
+      <ul>
+        <li><b>السعرات:</b> كُل أقل من احتياجك اليومي بـ 300 إلى 500 سعرة.</li>
+        <li><b>البروتين:</b> 1.6 إلى 2.2 غرام لكل كيلو من وزنك، عشان تحافظ على عضلاتك.</li>
+        <li><b>التمرين:</b> كمّل الجدول العام 3 أيام، ولا تخفف الأوزان.</li>
+        <li><b>المشي:</b> 8 إلى 10 آلاف خطوة في اليوم.</li>
+        <li><b>النوم:</b> 7 ساعات على الأقل.</li>
+        <li><b>السرعة المناسبة:</b> نص كيلو في الأسبوع تقريباً. أسرع من كذا تخسر عضل.</li>
+      </ul>
+    </div>
+    <div class="card en">
+      <h3>Weight-loss plan</h3>
+      <ul>
+        <li><b>Calories:</b> eat 300 to 500 below your daily need.</li>
+        <li><b>Protein:</b> 1.6 to 2.2 g per kg of body weight, to keep your muscle.</li>
+        <li><b>Training:</b> keep the 3-day plan and don't drop your weights.</li>
+        <li><b>Walking:</b> 8,000 to 10,000 steps a day.</li>
+        <li><b>Sleep:</b> at least 7 hours.</li>
+        <li><b>Pace:</b> about half a kilo a week. Faster than that and you lose muscle.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="ar">مثال يوم (حوالي 1,800 سعرة)</span><span class="en">Sample day (about 1,800 kcal)</span></h3>
+      <div class="scroll"><table id="cutDay"></table></div>
+      <p class="note"><span class="ar">بدّل المشروبات المحلاة (Teh tarik و Milo ais) بماء أو شاي بدون سكر. هذه لحالها توفر لك 200 إلى 400 سعرة في اليوم.</span><span class="en">Swap sweet drinks (teh tarik, Milo ais) for water or unsweetened tea. That alone saves 200 to 400 kcal a day.</span></p>
+    </div>
+  </div>
+
+  <div id="bulk" class="stack" hidden>
+    <div class="card ar">
+      <h3>خطة زيادة الوزن</h3>
+      <ul>
+        <li><b>السعرات:</b> كُل أكثر من احتياجك اليومي بـ 250 إلى 500 سعرة.</li>
+        <li><b>البروتين:</b> 1.6 إلى 2.2 غرام لكل كيلو من وزنك.</li>
+        <li><b>التمرين:</b> الجدول العام 3 أيام، وزد الأوزان كل ما قدرت. بدون تمرين الزيادة بتكون دهون.</li>
+        <li><b>عدد الوجبات:</b> 4 إلى 5 وجبات، ولا تفوّت الفطور.</li>
+        <li><b>أكل كثير السعرات:</b> أرز، زبدة فول سوداني، حليب، موز، تمر، بيض، شوفان.</li>
+        <li><b>السرعة المناسبة:</b> ربع إلى نص كيلو في الأسبوع.</li>
+      </ul>
+    </div>
+    <div class="card en">
+      <h3>Weight-gain plan</h3>
+      <ul>
+        <li><b>Calories:</b> eat 250 to 500 above your daily need.</li>
+        <li><b>Protein:</b> 1.6 to 2.2 g per kg of body weight.</li>
+        <li><b>Training:</b> the 3-day plan, adding weight whenever you can. Without training, the gain will be fat.</li>
+        <li><b>Meals:</b> 4 to 5 a day, and don't skip breakfast.</li>
+        <li><b>Calorie-dense food:</b> rice, peanut butter, milk, bananas, dates, eggs, oats.</li>
+        <li><b>Pace:</b> a quarter to half a kilo a week.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="ar">مثال يوم (حوالي 2,900 سعرة)</span><span class="en">Sample day (about 2,900 kcal)</span></h3>
+      <div class="scroll"><table id="bulkDay"></table></div>
+      <p class="note"><span class="ar">لو شهيتك ضعيفة، اشرب سعراتك: حليب مع موز وشوفان وزبدة فول سوداني في الخلاط يعطيك 600 سعرة في كوب.</span><span class="en">Low appetite? Drink your calories: milk, banana, oats and peanut butter in a blender gives you 600 kcal in one glass.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- calories -->
+<section id="calories">
+  <h2><small>06</small><span class="ar">كيف تحسب سعراتك</span><span class="en">How to work out your calories</span></h2>
+  <div class="card">
+    <h3><span class="ar">حاسبة السعرات</span><span class="en">Calorie calculator</span></h3>
+    <div class="grid2">
+      <label class="field"><span class="ar">العمر (سنة)</span><span class="en">Age (years)</span>
+        <input id="cAge" type="number" inputmode="numeric" min="15" max="70" value="21"></label>
+      <label class="field"><span class="ar">الطول (سم)</span><span class="en">Height (cm)</span>
+        <input id="cHeight" type="number" inputmode="numeric" min="130" max="220" value="172"></label>
+      <label class="field"><span class="ar">الوزن (كجم)</span><span class="en">Weight (kg)</span>
+        <input id="cWeight" type="number" inputmode="decimal" min="35" max="200" value="68"></label>
+      <label class="field"><span class="ar">نشاطك</span><span class="en">Activity</span>
+        <select id="cAct">
+          <option value="1.2">جالس أغلب اليوم · Mostly sitting</option>
+          <option value="1.375">تمرين خفيف 1–3 أيام · Light, 1–3 days</option>
+          <option value="1.55" selected>تمرين 3–5 أيام · Moderate, 3–5 days</option>
+          <option value="1.725">تمرين قوي 6–7 أيام · Hard, 6–7 days</option>
+        </select></label>
+      <label class="field"><span class="ar">هدفك</span><span class="en">Goal</span>
+        <select id="cGoal">
+          <option value="-400">أنحف · Lose weight</option>
+          <option value="0" selected>أثبّت وزني · Keep my weight</option>
+          <option value="350">أزيد وزن · Gain weight</option>
+        </select></label>
+    </div>
+    <div class="out" aria-live="polite">
+      <div class="stat"><b id="oBmr">0</b><span><span class="ar">معدل الحرق الأساسي</span><span class="en">BMR</span></span></div>
+      <div class="stat"><b id="oTdee">0</b><span><span class="ar">احتياجك اليومي</span><span class="en">Daily need (TDEE)</span></span></div>
+      <div class="stat hot"><b id="oGoal">0</b><span><span class="ar">سعراتك لهدفك</span><span class="en">Calories for your goal</span></span></div>
+      <div class="stat"><b id="oProt">0</b><span><span class="ar">بروتين في اليوم (غرام)</span><span class="en">Protein a day (g)</span></span></div>
+    </div>
+    <p class="note"><span class="ar">الحساب يأخذ جنسك من فوق، وهو تقديري (معادلة Mifflin-St Jeor). جرّب الرقم أسبوعين: لو وزنك ما تحرك حسب هدفك، عدّل 100 إلى 200 سعرة.</span><span class="en">It uses the gender you chose above and is an estimate (Mifflin-St Jeor). Try the number for two weeks: if your weight doesn't move toward your goal, adjust by 100 to 200 kcal.</span></p>
+  </div>
+
+  <div class="card">
+    <h3><span class="ar">مصطلحات تحتاج تعرفها</span><span class="en">Terms to know</span></h3>
+    <dl class="ar">
+      <div><dt>السعرة الحرارية (Calorie)</dt><dd>وحدة قياس الطاقة في الأكل. جسمك يحرقها عشان يعيش ويتحرك.</dd></div>
+      <div><dt>معدل الحرق الأساسي (BMR)</dt><dd>السعرات اللي يحرقها جسمك وأنت نايم طول اليوم بدون حركة.</dd></div>
+      <div><dt>الاحتياج اليومي (TDEE)</dt><dd>معدل الحرق الأساسي زائد حركتك وتمرينك. هذا الرقم اللي تثبّت عليه وزنك.</dd></div>
+      <div><dt>العجز (Deficit)</dt><dd>تاكل أقل من احتياجك اليومي، فينزل وزنك.</dd></div>
+      <div><dt>الفائض (Surplus)</dt><dd>تاكل أكثر من احتياجك اليومي، فيزيد وزنك.</dd></div>
+      <div><dt>الماكروز (Macros)</dt><dd>البروتين والكربوهيدرات والدهون. غرام البروتين فيه 4 سعرات، وغرام الكربوهيدرات 4، وغرام الدهون 9.</dd></div>
+    </dl>
+    <dl class="en">
+      <div><dt>Calorie</dt><dd>The unit of energy in food. Your body burns it to live and move.</dd></div>
+      <div><dt>BMR (basal metabolic rate)</dt><dd>The calories your body burns in a day lying still.</dd></div>
+      <div><dt>TDEE (total daily energy expenditure)</dt><dd>Your BMR plus your movement and training. Eating this much keeps your weight steady.</dd></div>
+      <div><dt>Deficit</dt><dd>Eating less than your daily need, so your weight goes down.</dd></div>
+      <div><dt>Surplus</dt><dd>Eating more than your daily need, so your weight goes up.</dd></div>
+      <div><dt>Macros</dt><dd>Protein, carbohydrates and fat. A gram of protein has 4 kcal, carbohydrate 4, fat 9.</dd></div>
+    </dl>
+  </div>
+
+  <div class="card">
+    <h3><span class="ar">احسبها بيدك</span><span class="en">Work it out by hand</span></h3>
+    <ol class="ar">
+      <li>للذكور: (10 × الوزن) + (6.25 × الطول) − (5 × العمر) + 5</li>
+      <li>للإناث: (10 × الوزن) + (6.25 × الطول) − (5 × العمر) − 161</li>
+      <li>اضرب الناتج في نشاطك: 1.2 للجالس، 1.375 للخفيف، 1.55 للمتوسط، 1.725 للقوي.</li>
+      <li>للتخسيس انقص 300 إلى 500. لزيادة الوزن زد 250 إلى 500.</li>
+    </ol>
+    <ol class="en">
+      <li>Men: (10 × weight) + (6.25 × height) − (5 × age) + 5</li>
+      <li>Women: (10 × weight) + (6.25 × height) − (5 × age) − 161</li>
+      <li>Multiply by your activity: 1.2 sitting, 1.375 light, 1.55 moderate, 1.725 hard.</li>
+      <li>To lose weight subtract 300 to 500. To gain, add 250 to 500.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- food -->
+<section id="food">
+  <h2><small>07</small><span class="ar">سعرات الأكل اللي ناكله في ماليزيا</span><span class="en">Calories in what we eat in Malaysia</span></h2>
+  <p class="lead"><span class="ar">الأرقام تقريبية وتتغير حسب الكمية وطريقة الطبخ. أكل المطاعم فيه زيت أكثر مما تتوقع.</span><span class="en">Numbers are approximate and change with portion and cooking. Restaurant food has more oil than you think.</span></p>
+  <div class="card"><div class="scroll"><table id="foodTable"></table></div></div>
+</section>
+
+<!-- bar -->
+<section id="bar">
+  <h2><small>08</small><span class="ar">بار العقلة للبيت</span><span class="en">Pull-up bar for home</span></h2>
+  <p class="lead"><span class="ar">ما عندك جيم؟ بار يتركب بين جدارين أو على الباب يكفيك عشان تبدأ. جدول البيت فوق مبني عليه.</span><span class="en">No gym? A bar fixed between two walls or in a doorway is enough to start. The home plan above is built on it.</span></p>
+  <div class="card">
+    <div class="barpic"><img src="bar.jpg" alt="Black pull-up bar with red ends fixed between two walls above a hallway at home"></div>
+    <div class="btns"><a class="btn" href="https://my.shp.ee/KqXHC5Du" rel="noopener"><span class="ar">افتح البار في Shopee</span><span class="en">Open the bar on Shopee</span></a></div>
+    <p class="note"><span class="ar">قبل ما تتعلق عليه تأكد إنه مشدود والجدار قوي، وجرّبه بنص وزنك أول.</span><span class="en">Before you hang on it, make sure it's tight and the wall is solid, and test it with half your weight first.</span></p>
+  </div>
+</section>
+
+<!-- follow -->
+<section id="follow">
+  <h2><small>09</small><span class="ar">تابعني</span><span class="en">Follow me</span></h2>
+  <p class="lead"><span class="ar">أغلب الفرص تجي عن طريق الناس، فخلّينا على تواصل.</span><span class="en">Most opportunities come through people, so let's stay in touch.</span></p>
+  <div class="socials" id="socials"></div>
+</section>
+
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const el = (tag, attrs = {}, kids = []) => { const e = document.createElement(tag); for (const k in attrs) k === 'text' ? e.textContent = attrs[k] : e.setAttribute(k, attrs[k]); kids.forEach(c => e.append(c)); return e; };
+let LANG = 'ar';
+const en = () => LANG === 'en';
+const fem = () => $('uSex').value === 'f';
+// t(arMale, english, arFemale?)
+const t = (ar, eng, arF) => en() ? eng : (fem() && arF !== undefined ? arF : ar);
+
+const PRAISE = {
+  m: ['وحش 🔥', 'كفو عليك 👏', 'يا سلام عليك ✨', 'بطل 💪', 'أسطورة 🔥', 'ما شاء الله عليك 🌟', 'هذا الشغل الصح 👌'],
+  f: ['قوية 🔥', 'كفو عليكِ 👏', 'يا سلام عليكِ ✨', 'بطلة 💪', 'أسطورة 🔥', 'ما شاء الله عليكِ 🌟', 'هذا الشغل الصح 👌'],
+  en: ['Beast mode 🔥', 'Respect 👏', 'Love that ✨', 'Champion 💪', 'Legend 🔥', 'Nailed it 🌟', "That's the way 👌"],
+};
+const picked = {}; let lastPraise = -1;
+function praise(key) {
+  if (!(key in picked)) { let i; do { i = Math.floor(Math.random() * PRAISE.m.length); } while (i === lastPraise); picked[key] = lastPraise = i; }
+  return PRAISE[en() ? 'en' : fem() ? 'f' : 'm'][picked[key]];
+}
+
+const LINKEDIN = 'https://www.linkedin.com/in/ahmed-al-ashmuri-313b81226';
+const ICON = {
+  li: '<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="6" fill="#0A66C2"/><rect x="6" y="10" width="3.4" height="10" fill="#fff"/><circle cx="7.7" cy="6.8" r="2" fill="#fff"/><path d="M11.6 10h3.2v1.5c.6-1 1.7-1.8 3.3-1.8 2.6 0 3.5 1.7 3.5 4.3V20h-3.4v-5.3c0-1.2-.4-2-1.5-2s-1.7.8-1.7 2V20h-3.4z" fill="#fff"/></svg>',
+  ig: '<svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#C13584" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="20" height="20" rx="6"/><circle cx="13" cy="13" r="4.6"/><circle cx="18.6" cy="7.4" r="1.2" fill="#C13584" stroke="none"/></svg>',
+  fb: '<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#1877F2"/><path d="M14.4 21v-6.6h2.2l.4-2.7h-2.6V10c0-.8.3-1.3 1.4-1.3h1.3V6.3c-.3 0-1-.1-1.9-.1-2 0-3.3 1.2-3.3 3.4v2.1H9.6v2.7h2.3V21z" fill="#fff"/></svg>',
+};
+const SOCIALS = [
+  ['li', LINKEDIN, 'لينكدإن', 'LinkedIn'],
+  ['ig', 'https://www.instagram.com/ahmedalashmuri', 'إنستغرام', 'Instagram'],
+  ['fb', 'https://www.facebook.com/share/14wE1tkudZY/', 'فيسبوك', 'Facebook'],
+];
+function social(kind, href, label) { const a = el('a', { class: 'social', href, rel: 'noopener' }); a.innerHTML = ICON[kind]; a.append(el('span', { text: label })); return a; }
+
+// option: [value, labelAr, labelEn, kind, arMale, arFemale, english, actionAr, actionEn, linkedin]
+const Q = [
+  { id: 'enLevel', area: ['اللغة', 'Language'], text: ['كيف تشوف نفسك في اللغة الإنجليزية؟', 'كيف تشوفي نفسك في اللغة الإنجليزية؟', 'How do you rate your English?'], opts: [
+    ['weak', 'ضعيف', 'Weak', 'work', 'عادي، كلنا بدأنا من هنا. المهم تبدأ اليوم، والاستماع أول خطوة.', 'عادي، كلنا بدأنا من هنا. المهم تبدئي اليوم، والاستماع أول خطوة.', "That's fine, we all started here. What matters is starting today, and listening is step one.", 'ارفع مستواي في الإنجليزي', 'Raise my English level'],
+    ['ok', 'أمشّي أموري', 'I get by', 'work', 'تمشية الأمور ما تكفي. هدفك تكون أحسن من كل اللي حولك.', 'تمشية الأمور ما تكفي. هدفك تكوني أحسن من كل اللي حولك.', "Getting by isn't enough. Aim to be better than everyone around you.", 'ارفع مستواي في الإنجليزي', 'Raise my English level'],
+    ['mid', 'عادي', 'Average', 'work', 'العادي مش ميزة. شوية شغل كل يوم وتطلع فوق.', 'العادي مش ميزة. شوية شغل كل يوم وتطلعي فوق.', "Average isn't an edge. A little work every day and you'll rise.", 'ارفع مستواي في الإنجليزي', 'Raise my English level'],
+    ['strong', 'قوي', 'Strong', 'good', 'حافظ عليها وارفعها لمستوى الخارق.', 'حافظي عليها وارفعيها لمستوى الخارق.', 'Keep it up and push it to superb.'],
+    ['super', 'خارق', 'Superb', 'good', 'ساعد زملاءك، التعليم يثبّت اللغة.', 'ساعدي زميلاتك، التعليم يثبّت اللغة.', 'Help your classmates. Teaching locks the language in.'],
+  ] },
+  { id: 'enListen', after: 'enLevel', area: ['اللغة', 'Language'], text: ['تسمع إنجليزي ساعة على الأقل في اليوم؟', 'تسمعي إنجليزي ساعة على الأقل في اليوم؟', 'Do you listen to English for at least an hour a day?'], opts: [
+    ['no', 'لا', 'No', 'work', 'ابدأ من اليوم: ساعة استماع كل يوم. قسّمها على المواصلات والأكل والتمرين.', 'ابدئي من اليوم: ساعة استماع كل يوم. قسّميها على المواصلات والأكل والتمرين.', 'Start today: one hour of listening every day. Split it across your commute, meals and workouts.', 'ساعة استماع إنجليزي كل يوم', 'One hour of English listening a day'],
+    ['yes', 'أيوة', 'Yes', 'good', 'كمّل عليها ولا تقطع.', 'كمّلي عليها ولا تقطعي.', "Keep going and don't break the streak."],
+  ] },
+  { id: 'enPod', after: 'enListen', area: ['اللغة', 'Language'], text: ['تسمع بودكاست في الوقت الضايع؟', 'تسمعي بودكاست في الوقت الضايع؟', 'Do you listen to podcasts in your dead time?'], hint: ['أمثلة: BBC 6 Minute English · All Ears English · TED Talks Daily · The Daily', 'Examples: BBC 6 Minute English · All Ears English · TED Talks Daily · The Daily'], opts: [
+    ['no', 'لا', 'No', 'work', 'اختر واحد من الأمثلة فوق واسمعه في المواصلات أو وقت الطبخ. حلقة وحدة في اليوم تكفي كبداية.', 'اختاري واحد من الأمثلة فوق واسمعيه في المواصلات أو وقت الطبخ. حلقة وحدة في اليوم تكفي كبداية.', 'Pick one of the examples above and play it on your commute or while cooking. One episode a day is enough to start.', 'حلقة بودكاست في الوقت الضايع', 'A podcast episode in dead time'],
+    ['yes', 'أيوة', 'Yes', 'good', 'الوقت الضايع عندك صار استثمار.', 'الوقت الضايع عندك صار استثمار.', 'Your dead time has become an investment.'],
+  ] },
+  { id: 'gpa', area: ['التفوق الأكاديمي', 'Academic excellence'], text: ['معدلك First Class؟', 'معدلك First Class؟', 'Is your GPA First Class?'], note: ['ملاحظة: احرص على اختيار أعضاء فريقك في الجروب أسايمنت، لأنهم يأثروا على درجتك.', 'Note: choose your group-assignment teammates carefully. They affect your grade.'], opts: [
+    ['yes', 'أيوة', 'Yes', 'good', 'خلّك على نفس المستوى، ولو معدلك مش 4 من 4 حاول ترفعه أكثر.', 'خلّيك على نفس المستوى، ولو معدلك مش 4 من 4 حاولي ترفعيه أكثر.', "Stay at that level, and if it isn't 4.00 yet, push it higher."],
+    ['no', 'لا', 'No', 'work', 'لسه في وقت. كل فصل جديد فرصة ترفعه، فركّز من الآن.', 'لسه في وقت. كل فصل جديد فرصة ترفعيه، فركّزي من الآن.', "There's still time. Every new semester is a chance to raise it, so focus from now.", 'أرفع معدلي لـ First Class', 'Raise my GPA to First Class'],
+    ['notyet', 'لسه ما بدأت', "Haven't started yet", 'work', 'البداية بيدك. اجتهد من أول فصل، لأن الطلوع بعدين أصعب.', 'البداية بيدك. اجتهدي من أول فصل، لأن الطلوع بعدين أصعب.', 'The start is in your hands. Work hard from the first semester, because climbing back later is harder.', 'أبدأ بمعدل First Class من أول فصل', 'Start at First Class from semester one'],
+    ['done', 'قد كمّلت الجامعة', 'I already graduated', 'info', 'مش مشكلة، المعدل مش كل شيء. ركّز على باقي الأشياء.', 'مش مشكلة، المعدل مش كل شيء. ركّزي على باقي الأشياء.', "No problem, GPA isn't everything. Focus on the rest."],
+  ] },
+  { id: 'ai', area: ['الذكاء الاصطناعي', 'Artificial intelligence'], text: ['تستخدم الذكاء الاصطناعي في دراستك؟', 'تستخدمي الذكاء الاصطناعي في دراستك؟', 'Do you use AI in your studies?'], note: ['ملاحظة: استخدمه كمتعلم يفهم ويجرّب، مش كمستهلك ينسخ.', 'Note: use it as a learner who understands and experiments, not a consumer who copies.'], opts: [
+    ['no', 'لا', 'No', 'work', 'ابدأ استخدمه من اليوم، كمتعلم مش كمستهلك.', 'ابدئي استخدميه من اليوم، كمتعلمة مش كمستهلكة.', 'Start using it today, as a learner, not a consumer.', 'أستخدم الذكاء الاصطناعي كمتعلم', 'Use AI as a learner'],
+    ['yes', 'أيوة', 'Yes', 'good', 'خلّه يضاعف تفكيرك، مش يفكر بدالك.', 'خلّيه يضاعف تفكيرك، مش يفكر بدالك.', 'Let it multiply your thinking, not replace it.'],
+  ] },
+  { id: 'eq', area: ['الذكاء العاطفي', 'Emotional intelligence'], text: ['تتعلم عن الذكاء العاطفي؟', 'تتعلمي عن الذكاء العاطفي؟', 'Are you learning about emotional intelligence?'], opts: [
+    ['no', 'لا', 'No', 'work', 'ابدأ تتعلم عنه: كتاب أو فيديو واحد هذا الأسبوع. هو اللي يحدد كيف تتعامل مع نفسك ومع الناس.', 'ابدئي تتعلمي عنه: كتاب أو فيديو واحد هذا الأسبوع. هو اللي يحدد كيف تتعاملي مع نفسك ومع الناس.', 'Start learning: one book or video this week. It shapes how you deal with yourself and with people.', 'أتعلم عن الذكاء العاطفي', 'Learn about emotional intelligence'],
+    ['yes', 'أيوة', 'Yes', 'good', 'طبّق اللي تتعلمه مع أقرب الناس لك.', 'طبّقي اللي تتعلميه مع أقرب الناس لك.', 'Practise what you learn with the people closest to you.'],
+  ] },
+  { id: 'sport', area: ['الرياضة', 'Exercise'], text: ['تتريّض؟', 'تتريّضي؟', 'Do you exercise?'], opts: [
+    ['yes', 'أيوة', 'Yes', 'good', 'جسم قوي، شخصية قوية.', 'جسم قوي، شخصية قوية.', 'Strong body, strong character.'],
+    ['notyet', 'لسه ما بدأت', "Haven't started yet", 'work', 'ابدأ هذا الأسبوع: 3 أيام بس. الجدول جاهز لك تحت.', 'ابدئي هذا الأسبوع: 3 أيام بس. الجدول جاهز لك تحت.', 'Start this week: just 3 days. The plan is ready for you below.', 'أتمرن 3 أيام في الأسبوع', 'Train 3 days a week'],
+  ] },
+  { id: 'vol', area: ['التطوع', 'Volunteering'], text: ['عندك أعمال تطوعية؟', 'عندك أعمال تطوعية؟', 'Do you do any volunteering?'], opts: [
+    ['no', 'لا', 'No', 'work', 'ابدأ بالتطوع في الجامعة: الاتحادات الطلابية، المبادرات الجامعية، أو منظمات المجتمع المدني.', 'ابدئي بالتطوع في الجامعة: الاتحادات الطلابية، المبادرات الجامعية، أو منظمات المجتمع المدني.', "Start volunteering at university: student unions, campus initiatives, or civil-society organisations.", 'أتطوع في اتحاد أو مبادرة أو منظمة', 'Volunteer with a union, initiative or organisation'],
+    ['yes', 'أيوة', 'Yes', 'good', 'المعدل يقول إنك مجتهد، والتطوع يقول إنك نافع.', 'المعدل يقول إنك مجتهدة، والتطوع يقول إنك نافعة.', 'Your GPA says you work hard. Volunteering says you make a difference.'],
+  ] },
+  { id: 'net', area: ['العلاقات', 'Relationships'], text: ['تعتقد إنك تحتاج تبني علاقات أقوى؟', 'تعتقدي إنك تحتاجي تبني علاقات أقوى؟', 'Do you think you need stronger relationships?'], opts: [
+    ['yes', 'أيوة', 'Yes', 'work', 'كبّر علاقاتك، وابدأ بي أنا 😄 ضيفني في لينكدإن وقل لي إنك من الدورة.', 'كبّري علاقاتك، وابدئي بي أنا 😄 ضيفيني في لينكدإن وقولي لي إنك من الدورة.', "Grow your network, and start with me 😄 Add me on LinkedIn and tell me you're from the course.", 'أبني علاقات أقوى', 'Build stronger relationships', true],
+    ['no', 'لا', 'No', 'info', 'ما تحتاج؟ 😂 طيب ابدأ من عندي، وسوّ لي متابعة في لينكدإن.', 'ما تحتاجي؟ 😂 طيب ابدئي من عندي، وسوّي لي متابعة في لينكدإن.', "You don't need any? 😂 Fine, start with me and follow me on LinkedIn.", null, null, true],
+  ] },
+];
+
+const GYM = {
+  A: [['سكوات', 'Squat', '3 × 8–10', '3 × 8–10', '2 د', '2 min'], ['ضغط صدر', 'Bench press', '3 × 8–10', '3 × 8–10', '2 د', '2 min'], ['سحب عالي أو عقلة', 'Lat pulldown or pull-up', '3 × 8–10', '3 × 8–10', '90 ث', '90 s'], ['ضغط كتف', 'Shoulder press', '3 × 10', '3 × 10', '90 ث', '90 s'], ['بلانك', 'Plank', '3 × 30–45 ث', '3 × 30–45 s', '60 ث', '60 s']],
+  B: [['ديدلفت روماني', 'Romanian deadlift', '3 × 8–10', '3 × 8–10', '2 د', '2 min'], ['ضغط صدر مائل', 'Incline press', '3 × 10', '3 × 10', '2 د', '2 min'], ['سحب أرضي جالس', 'Seated row', '3 × 10', '3 × 10', '90 ث', '90 s'], ['طعن بالدمبل', 'Dumbbell lunges', '3 × 10 لكل رجل', '3 × 10 each leg', '90 ث', '90 s'], ['بايسبس', 'Biceps curl', '2 × 12', '2 × 12', '60 ث', '60 s'], ['ترايسبس', 'Triceps pushdown', '2 × 12', '2 × 12', '60 ث', '60 s']],
+};
+const HOME = {
+  A: [['عقلة', 'Pull-up', '3 × أكثر عدد', '3 × max reps', '2 د', '2 min'], ['ضغط أرضي', 'Push-up', '3 × 10–15', '3 × 10–15', '90 ث', '90 s'], ['سكوات بوزن الجسم', 'Bodyweight squat', '3 × 15–20', '3 × 15–20', '90 ث', '90 s'], ['رفع ركب وأنت معلق', 'Hanging knee raise', '3 × 10', '3 × 10', '60 ث', '60 s']],
+  B: [['عقلة بقبضة معكوسة', 'Chin-up', '3 × أكثر عدد', '3 × max reps', '2 د', '2 min'], ['ضغط والرجول مرفوعة', 'Decline push-up', '3 × 8–12', '3 × 8–12', '90 ث', '90 s'], ['طعن', 'Lunges', '3 × 10 لكل رجل', '3 × 10 each leg', '90 ث', '90 s'], ['تعليق ثابت', 'Dead hang', '3 × 20–30 ث', '3 × 20–30 s', '60 ث', '60 s'], ['بلانك', 'Plank', '3 × 30–45 ث', '3 × 30–45 s', '60 ث', '60 s']],
+};
+const BOOKS = [
+  ['1eIE-cinzCFTeMsUmrdUdTiWeI8-1DIZ2', '1Kc9G39SYXIskVXx7EpN1GUoJFbXnIbGv'],
+  ['1n79kEEQanU1Dse1eHio0pVxiDEhZYhpv', '1DXGMaOs8_x82wvYgTUMy5EkzN36NWEsO'],
+  ['1n-XHL0rD9bMyH_rdpLOCSLJR620wbx0r', '1uTbn4Dlwn69IcH0s_b78LCCgDGFlQAgA'],
+  ['1gs3AaO-Kb0X2jc5dnqWjsEYtYRkT8muB', '1XamSAgBjr0Rz8AAnUvDZ28ZOMiI5z7cg'],
+  ['1UXCyu9MIdoJ-IHxFZStxT3rJpUzfa9Mk', '14AZL0fR1gHEQQDyeoWaZffLtjpUVkZiK'],
+  ['1JE9PnOu-dV8Xu6HsLVPy2tBGDY9sffmH', '1S6EfNCIlLPXqzwumD6VhowTWaN3rA3II'],
+];
+const FOOD = [
+  ['صدر دجاج مشوي', 'Grilled chicken breast', '100 غ', '100 g', '165', '31'], ['فخذ دجاج مقلي (Ayam goreng)', 'Fried chicken thigh (ayam goreng)', 'قطعة', '1 piece', '250–300', '20'], ['أرز أبيض مطبوخ', 'Cooked white rice', 'كوب', '1 cup', '205', '4'],
+  ['Nasi lemak عادي', 'Plain nasi lemak', 'طبق', '1 plate', '400–650', '13'], ['Nasi goreng', 'Nasi goreng', 'طبق', '1 plate', '600–750', '18'], ['Mee goreng', 'Mee goreng', 'طبق', '1 plate', '550–700', '16'], ['Nasi ayam', 'Nasi ayam', 'طبق', '1 plate', '600', '25'],
+  ['Roti canai', 'Roti canai', 'حبة', '1 piece', '300', '7'], ['بيضة مسلوقة', 'Boiled egg', 'حبة', '1 egg', '75', '6'], ['تونة بالماء', 'Tuna in water', 'علبة مصفاة', '1 can, drained', '110', '25'], ['عدس مطبوخ', 'Cooked lentils', 'كوب', '1 cup', '230', '18'],
+  ['شوفان', 'Oats', '40 غ', '40 g', '150', '5'], ['توست', 'Toast', 'شريحة', '1 slice', '75', '3'], ['زبدة فول سوداني', 'Peanut butter', 'ملعقة كبيرة', '1 tbsp', '95', '4'], ['موز', 'Banana', 'حبة متوسطة', '1 medium', '105', '1'], ['تمر', 'Date', 'حبة', '1 date', '20–65', '0'],
+  ['حليب كامل الدسم', 'Full-cream milk', 'كوب 250 مل', '250 ml', '150', '8'], ['زيت طبخ', 'Cooking oil', 'ملعقة كبيرة', '1 tbsp', '120', '0'], ['Teh tarik', 'Teh tarik', 'كوب', '1 glass', '150–200', '3'], ['Milo ais', 'Milo ais', 'كوب', '1 glass', '200', '4'], ['ماء أو شاي بدون سكر', 'Water or unsweetened tea', 'كوب', '1 glass', '0', '0'],
+];
+const CUT_DAY = [
+  ['فطور', 'Breakfast', '3 بيض مسلوق، شريحتين توست، موزة', '3 boiled eggs, 2 slices of toast, a banana', '480'],
+  ['غداء', 'Lunch', 'صدر دجاج مشوي 150غ، كوب أرز، خضار', '150 g grilled chicken breast, 1 cup rice, vegetables', '500'],
+  ['وجبة خفيفة', 'Snack', 'علبة تونة بالماء، شريحة توست', '1 can tuna in water, 1 slice of toast', '190'],
+  ['عشاء', 'Dinner', 'صدر دجاج 120غ، نص كوب أرز، سلطة بملعقة زيت', '120 g chicken breast, ½ cup rice, salad with 1 tbsp oil', '420'],
+  ['قبل النوم', 'Before bed', 'كوب حليب، تمرتين', '1 glass of milk, 2 dates', '210'],
+];
+const BULK_DAY = [
+  ['فطور', 'Breakfast', 'شوفان 80غ بكوب حليب، موزة، ملعقتين زبدة فول سوداني', '80 g oats in a glass of milk, a banana, 2 tbsp peanut butter', '750'],
+  ['غداء', 'Lunch', 'صدر دجاج 150غ، كوبين أرز، خضار', '150 g chicken breast, 2 cups rice, vegetables', '700'],
+  ['وجبة خفيفة', 'Snack', 'شريحتين توست بملعقتين زبدة فول سوداني، كوب حليب', '2 slices toast with 2 tbsp peanut butter, a glass of milk', '500'],
+  ['عشاء', 'Dinner', 'Nasi ayam أو فخذ دجاج مع كوب ونص أرز', 'Nasi ayam, or a chicken thigh with 1½ cups rice', '650'],
+  ['قبل النوم', 'Before bed', '3 بيض مسلوق، 3 تمرات', '3 boiled eggs, 3 dates', '300'],
+];
+const dl = id => `https://drive.google.com/uc?export=download&id=${id}`;
+
+// ---------- build ----------
+function table(head, rows) { const tb = el('table', {}, [el('tr', {}, head.map(h => el('th', { text: h })))]); rows.forEach(r => tb.append(el('tr', {}, r.map(c => c instanceof Node ? el('td', {}, [c]) : el('td', { text: c }))))); return tb; }
+function dayCard(title, rows) {
+  const head = en() ? ['Exercise', 'Sets × reps', 'Rest'] : ['التمرين', 'الجولات × العدات', 'الراحة'];
+  const body = rows.map(r => en() ? [r[1], r[3], r[5]] : [(() => { const s = el('span'); s.append(document.createTextNode(r[0] + ' '), el('span', { class: 'note', text: r[1] })); return s; })(), '\u2066' + r[2] + '\u2069', r[4]]);
+  return el('div', { class: 'card' }, [el('h3', { text: (en() ? 'Day ' : 'اليوم ') + title }), el('div', { class: 'scroll' }, [table(head, body)])]);
+}
+function buildStatic() {
+  $('books').replaceChildren(...BOOKS.map(([pdf, audio], i) => el('div', { class: 'book' }, [
+    el('img', { src: `book${i + 1}.jpg`, alt: `Cover of 4000 Essential English Words, book ${i + 1}`, width: '184', height: '282' }),
+    el('a', { class: 'btn', href: dl(pdf), rel: 'noopener', text: en() ? `Download book ${i + 1}` : `نزّل الكتاب ${i + 1}` }),
+    el('a', { class: 'btn ghost', href: dl(audio), rel: 'noopener', text: en() ? 'Download audio' : 'نزّل الصوتيات' }),
+  ])));
+  $('gym').replaceChildren(dayCard('A', GYM.A), dayCard('B', GYM.B));
+  $('home').replaceChildren(dayCard('A', HOME.A), dayCard('B', HOME.B));
+  const mealHead = en() ? ['Meal', 'What to eat', 'kcal'] : ['الوجبة', 'أيش تاكل', 'السعرات'];
+  $('cutDay').replaceWith(Object.assign(table(mealHead, CUT_DAY.map(r => en() ? [r[1], r[3], r[4]] : [r[0], r[2], r[4]])), { id: 'cutDay' }));
+  $('bulkDay').replaceWith(Object.assign(table(mealHead, BULK_DAY.map(r => en() ? [r[1], r[3], r[4]] : [r[0], r[2], r[4]])), { id: 'bulkDay' }));
+  $('foodTable').replaceWith(Object.assign(table(en() ? ['Food', 'Portion', 'kcal', 'Protein (g)'] : ['الأكل', 'الكمية', 'السعرات', 'البروتين (غ)'], FOOD.map(r => en() ? [r[1], r[3], r[4], r[5]] : [r[0], r[2], r[4], r[5]])), { id: 'foodTable' }));
+  $('socials').replaceChildren(...SOCIALS.map(([k, href, ar, e]) => social(k, href, en() ? e : ar)));
+  $('uName').placeholder = en() ? 'e.g. Ahmed' : 'مثلاً: أحمد';
+  $('sheet1').alt = en() ? 'Plan sheet: your name, what to work on, and a four-week daily listening table' : 'ورقة الخطة: اسمك، الأشياء اللي تشتغل عليها، وجدول استماع يومي لأربع أسابيع';
+  $('sheet2').alt = en() ? 'Workout sheet: day A and day B exercises, a four-week tracker, and your calories' : 'ورقة التمارين: تمارين اليوم A واليوم B، جدول متابعة أربع أسابيع، وسعراتك';
+  if (!$('sheetsOut').hidden) drawSheets(); else $('sheetsHint').textContent = en() ? 'Once they appear: long-press each image and choose "Save image", then print it from your phone or at any print shop.' : 'بعد ما تطلع الورقتين: اضغط مطوّل على كل صورة واختر «حفظ الصورة»، وبعدين اطبعها من جوالك أو في أي مكتبة.';
+}
+function buildSurvey() {
+  const keep = {}; Q.forEach(q => keep[q.id] = answer(q.id));
+  $('survey').replaceChildren(...Q.map(q => {
+    const opts = el('div', { class: 'opts', role: 'radiogroup' }, q.opts.map(o =>
+      el('label', {}, [el('input', { type: 'radio', name: q.id, id: `${q.id}-${o[0]}`, value: o[0] }), el('span', { text: en() ? o[2] : o[1] })])));
+    const kids = [el('span', { class: 'area', text: en() ? q.area[1] : q.area[0] }), el('span', { class: 'text', id: q.id + '-text' })];
+    if (q.hint) kids.push(el('span', { class: 'note', text: en() ? q.hint[1] : q.hint[0] }));
+    kids.push(opts, el('div', { id: q.id + '-reply', class: 'stack' }));
+    if (q.note) kids.push(el('span', { class: 'note', text: en() ? q.note[1] : q.note[0] }));
+    return el('div', { class: 'card q', id: q.id + '-box' }, kids);
+  }));
+  Q.forEach(q => { if (keep[q.id]) { const i = $(`${q.id}-${keep[q.id]}`); if (i) i.checked = true; } });
+}
+
+// ---------- survey ----------
+const answer = id => { const c = document.querySelector(`input[name="${id}"]:checked`); return c ? c.value : null; };
+function evaluate() {
+  const work = [], good = []; let answered = 0;
+  Q.forEach(q => {
+    const visible = !q.after || answer(q.after) !== null;
+    $(q.id + '-box').hidden = !visible;
+    $(q.id + '-text').textContent = t(q.text[0], q.text[2], q.text[1]);
+    const box = $(q.id + '-reply'); box.replaceChildren();
+    if (!visible) return;
+    const v = answer(q.id); if (v === null) return;
+    answered++;
+    const o = q.opts.find(x => x[0] === v), msg = t(o[4], o[6], o[5]), area = en() ? q.area[1] : q.area[0];
+    if (o[3] === 'good') { box.append(el('p', { class: 'reply good' }, [el('b', { text: praise(q.id + v) + ' ' }), document.createTextNode(msg)])); if (!good.includes(area)) good.push(area); }
+    else { box.append(el('p', { class: 'reply work', text: msg })); if (o[3] === 'work') work.push({ area, msg, action: en() ? o[8] : o[7] }); }
+    if (o[9]) box.append(social('li', LINKEDIN, t('ضيفني في لينكدإن', 'Add me on LinkedIn', 'ضيفيني في لينكدإن')));
+  });
+  return { work, good, answered, total: Q.length };
+}
+function render() {
+  const r = evaluate(), name = $('uName').value.trim(), box = $('result');
+  box.replaceChildren();
+  if (r.answered < r.total) {
+    box.append(el('h3', { text: en() ? 'Your result' : 'نتيجتك' }), el('p', { class: 'note', text: r.answered
+      ? (en() ? `You've answered ${r.answered} of ${r.total}. Finish the rest and your result shows up here.` : `جاوبت على ${r.answered} من ${r.total}. كمّل الباقي وتطلع نتيجتك هنا.`)
+      : (en() ? 'Answer the questions above and your result shows up here.' : 'جاوب على الأسئلة فوق وتطلع نتيجتك هنا.') }));
+    return r;
+  }
+  const who = en() ? (name || 'Champ') : (name ? `يا ${name}` : t('يا بطل', '', 'يا بطلة'));
+  const h = el('h3'); h.append(el('em', { text: who + (en() ? ', ' : '، ') }));
+  h.append(document.createTextNode(r.work.length
+    ? t('نحتاج نبدأ نشتغل على هذه الأجزاء عشان نحقق أقصى استفادة من الجامعة 🔥', 'these are the parts we need to start working on to get the most out of university 🔥')
+    : t('ما شاء الله عليك، ماشي صح في كل شيء 🔥 حافظ عليها وساعد زميل يبدأ.', "you're on track in everything 🔥 Keep it up and help a classmate get started.", 'ما شاء الله عليكِ، ماشية صح في كل شيء 🔥 حافظي عليها وساعدي زميلة تبدأ.')));
+  box.append(h);
+  if (!name) box.append(el('p', { class: 'note', text: en() ? 'Write your name above so the result carries it.' : 'اكتب اسمك فوق عشان النتيجة تطلع باسمك.' }));
+  if (r.work.length) box.append(el('div', { class: 'todo' }, r.work.map(w => el('div', {}, [el('b', { text: w.area }), document.createTextNode(w.msg)]))));
+  const strong = r.good.filter(a => !r.work.some(w => w.area === a));
+  if (strong.length && r.work.length) box.append(el('p', { class: 'done', text: t('ماشي صح في: ', "You're on track in: ", 'ماشية صح في: ') + strong.join(en() ? ', ' : '، ') + ' 💪' }));
+  return r;
+}
+function calc() {
+  const w = +$('cWeight').value, h = +$('cHeight').value, age = +$('cAge').value;
+  if (!(w > 0 && h > 0 && age > 0)) { ['oBmr', 'oTdee', 'oGoal', 'oProt'].forEach(i => $(i).textContent = '—'); return null; }
+  const bmr = 10 * w + 6.25 * h - 5 * age + (fem() ? -161 : 5), tdee = bmr * +$('cAct').value, f = n => Math.round(n / 10) * 10;
+  const g = $('cGoal').value, goalName = en() ? { '-400': 'lose weight', '0': 'keep my weight', '350': 'gain weight' }[g] : { '-400': 'أنحف', '0': 'أثبّت وزني', '350': 'أزيد وزن' }[g];
+  const out = { goal: f(tdee + +g), prot: Math.round(w * 1.6) + '–' + Math.round(w * 2.2), goalName };
+  $('oBmr').textContent = f(bmr).toLocaleString('en-US'); $('oTdee').textContent = f(tdee).toLocaleString('en-US');
+  $('oGoal').textContent = out.goal.toLocaleString('en-US'); $('oProt').textContent = '\u2066' + out.prot + '\u2069';
+  return out;
+}
+
+// ---------- printable sheets, drawn as images in the CV look ----------
+const INK = '#1B1B1B', GREEN = '#3B7A57', GREY = '#66665F', LIGHT = '#E2E2DD', TILE = '#F4F4F1', BOXLINE = '#B9B9B1', W = 1240, H = 1754, M = 96;
+let S0, endX, along, A_START, A_END;
+const LTR = v => '\u2066' + v + '\u2069';
+function sheet() {
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+  x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, W, H);
+  x.direction = en() ? 'ltr' : 'rtl'; A_START = en() ? 'left' : 'right'; A_END = en() ? 'right' : 'left';
+  S0 = en() ? M : W - M; endX = en() ? W - M : M; along = d => en() ? M + d : W - M - d;
+  x.textAlign = A_START; x.textBaseline = 'alphabetic'; return [c, x];
+}
+const F = (x, w, s, body) => { x.font = `${w} ${s}px "${body ? 'IBM Plex Sans Arabic' : 'Readex Pro'}", Tahoma, sans-serif`; };
+const spaced = (x, on) => { if ('letterSpacing' in x) x.letterSpacing = on && en() ? '5px' : '0px'; };
+function rrect(x, bx, by, w, h, r) { x.beginPath(); if (x.roundRect) x.roundRect(bx, by, w, h, r); else x.rect(bx, by, w, h); }
+function topline(x, label, page) {
+  F(x, 600, 22); x.fillStyle = GREY; spaced(x, true);
+  x.textAlign = A_START; x.fillText(label, S0, 100); x.textAlign = A_END; x.fillText(page, endX, 100); spaced(x, false);
+}
+function bigname(x, a, b, y) {
+  let size = 108; F(x, 700, size); while (x.measureText(a + b).width > W - 2 * M && size > 56) { size -= 4; F(x, 700, size); }
+  x.textAlign = A_START; x.fillStyle = INK; x.fillText(a, S0, y);
+  const wa = x.measureText(a).width; x.fillStyle = GREEN; x.fillText(b, en() ? S0 + wa : S0 - wa, y);
+}
+function para(x, text, y) {
+  F(x, 400, 30, true); x.fillStyle = GREY; x.textAlign = A_START;
+  const words = text.split(' '), lines = []; let line = '';
+  words.forEach(w => { const tt = line ? line + ' ' + w : w; if (x.measureText(tt).width > W - 2 * M - 160 && line) { lines.push(line); line = w; } else line = tt; });
+  if (line) lines.push(line);
+  lines.forEach((l, i) => x.fillText(l, S0, y + i * 46)); return y + lines.length * 46;
+}
+function tiles(x, y, list) {
+  const gap = 20, tw = (W - 2 * M - gap * (list.length - 1)) / list.length, th = 128;
+  list.forEach(([big, label], i) => {
+    const bx = en() ? M + i * (tw + gap) : W - M - (i + 1) * tw - i * gap;
+    x.fillStyle = TILE; rrect(x, bx, y, tw, th, 20); x.fill();
+    const sx = en() ? bx + 26 : bx + tw - 26; x.textAlign = A_START;
+    x.fillStyle = i === 0 ? GREEN : INK; F(x, 700, 48); x.fillText(LTR(big), sx, y + 64);
+    x.fillStyle = GREY; F(x, 500, 22, true); x.fillText(label, sx, y + 104);
+  });
+  return y + th;
+}
+function section(x, label, y) {
+  F(x, 700, 26); x.fillStyle = GREEN; spaced(x, true); x.textAlign = A_START; x.fillText(label, S0, y);
+  const tw = x.measureText(label).width; spaced(x, false);
+  x.fillStyle = LIGHT; if (en()) x.fillRect(S0 + tw + 20, y - 9, W - M - (S0 + tw + 20), 2); else x.fillRect(M, y - 9, S0 - tw - 20 - M, 2);
+  return y + 56;
+}
+function boxes(x, y, count, size, gap, firstDay, numbers) {
+  for (let i = 0; i < count; i++) {
+    const bx = en() ? M + i * (size + gap) : W - M - (i + 1) * size - i * gap;
+    x.lineWidth = 2.5; x.strokeStyle = BOXLINE; rrect(x, bx, y, size, size, Math.min(9, size / 4)); x.stroke();
+    if (numbers) { F(x, 500, 15, true); x.fillStyle = '#A3A39B'; x.textAlign = A_START; x.fillText(String(firstDay + i), en() ? bx + 6 : bx + size - 6, y + 18); }
+  }
+}
+function footer(x) {
+  x.fillStyle = LIGHT; x.fillRect(M, H - 126, W - 2 * M, 2);
+  x.textAlign = A_START; F(x, 500, 21, true); x.fillStyle = GREY;
+  x.fillText(en() ? 'How to get the most out of college · Ahmed Abdulraqeb Alashmuri' : 'كيف تحقق أقصى استفادة من حياتك الجامعية؟ · أحمد عبدالرقيب الأشموري', S0, H - 82);
+  x.fillStyle = GREEN; x.fillText(en() ? "Yemeni Students' Union – UniSIRAJ & AIU" : 'اتحاد الطلبة اليمنيين – UniSIRAJ و AIU', S0, H - 50);
+}
+
+function drawPlan(name, r) {
+  const [c, x] = sheet();
+  topline(x, en() ? '30-DAY PLAN · COURSE MATERIALS' : 'خطة 30 يوم · مواد الدورة', en() ? 'Sheet 1 of 2' : 'ورقة 1 من 2');
+  if (name) bigname(x, en() ? name + "'s " : 'خطة ', en() ? 'plan' : name, 250);
+  else bigname(x, en() ? 'My ' : 'خطتي ', en() ? '30-day plan' : 'لـ 30 يوم', 250);
+  let y = para(x, en() ? 'Tick a box on every day you do it. Thirty days and it becomes a habit. Start today, not tomorrow.' : 'علّم مربع كل يوم تسوي فيه الشيء. ثلاثين يوم ويصير عادة. ابدأ اليوم، مش بكرة.', 318);
+  const items = [...new Set((r.work.length ? r.work.map(w => w.action).filter(Boolean) : []))];
+  if (!items.length) items.push(...(en() ? ['Keep my level in every area', 'Help a classmate get started'] : ['أحافظ على مستواي في كل المحاور', 'أساعد زميل يبدأ']));
+  y = tiles(x, y + 26, [[String(items.length), en() ? 'things to work on' : 'أشياء أشتغل عليها'], ['30', en() ? 'days' : 'يوم'], ['__ / __', en() ? 'start date' : 'تاريخ البداية']]);
+  y = section(x, en() ? "WHAT I'M WORKING ON" : 'أشتغل على', y + 84);
+  const avail = H - 170 - y, two = items.length * 162 <= avail, step = Math.min(avail / items.length, 132);
+  items.forEach((tx, i) => {
+    x.textAlign = A_START; F(x, 600, 26); x.fillStyle = GREEN; x.fillText(String(i + 1).padStart(2, '0'), S0, y);
+    F(x, 600, 32); x.fillStyle = INK; x.fillText(tx, along(58), y);
+    if (two) { boxes(x, y + 20, 15, 42, (W - 2 * M - 15 * 42) / 14, 1, true); boxes(x, y + 74, 15, 42, (W - 2 * M - 15 * 42) / 14, 16, true); y += 162; }
+    else { const s = (W - 2 * M - 29 * 6) / 30; boxes(x, y + 18, 30, s, 6, 1, false); y += step; }
+  });
+  footer(x); return c.toDataURL('image/png');
+}
+function drawWorkout(name, cal) {
+  const [c, x] = sheet(), home = $('tabHome').getAttribute('aria-pressed') === 'true', plan = home ? HOME : GYM;
+  topline(x, home ? (en() ? 'HOME WORKOUTS · PULL-UP BAR' : 'تمارين البيت · بار العقلة') : (en() ? 'GYM WORKOUTS' : 'تمارين الجيم'), en() ? 'Sheet 2 of 2' : 'ورقة 2 من 2');
+  if (name) bigname(x, en() ? name + "'s " : 'تمارين ', en() ? 'workouts' : name, 250);
+  else bigname(x, en() ? 'My ' : 'تماريني ', en() ? 'workouts' : 'الأسبوعية', 250);
+  let y = para(x, en() ? 'Three days a week with a rest day in between. One week A, B, A; the next week B, A, B.' : '3 أيام في الأسبوع وبينها يوم راحة. أسبوع A ثم B ثم A، والأسبوع اللي بعده B ثم A ثم B.', 318);
+  y = tiles(x, y + 26, cal
+    ? [[cal.goal.toLocaleString('en-US'), en() ? 'kcal a day' : 'سعرة في اليوم'], [cal.prot, en() ? 'g protein a day' : 'غرام بروتين في اليوم'], ['3', en() ? 'training days a week' : 'أيام تمرين في الأسبوع']]
+    : [['3', en() ? 'training days a week' : 'أيام تمرين في الأسبوع'], ['A · B', en() ? 'two alternating days' : 'يومين بالتناوب'], ['4', en() ? 'weeks to track' : 'أسابيع متابعة']]);
+  y += 84;
+  [['A', plan.A], ['B', plan.B]].forEach(([d, rows]) => {
+    y = section(x, en() ? 'DAY ' + d : 'اليوم ' + d, y);
+    rows.forEach(rw => {
+      x.textAlign = A_START; F(x, 600, 29); x.fillStyle = INK; x.fillText(en() ? rw[1] : rw[0], S0, y);
+      x.textAlign = A_END; F(x, 600, 27); x.fillStyle = GREEN; x.fillText(LTR(en() ? rw[3] : rw[2]), endX, y);
+      x.fillStyle = LIGHT; x.fillRect(M, y + 15, W - 2 * M, 1.5); y += 44;
+    });
+    y += 24;
+  });
+  y = section(x, en() ? 'MY FOUR WEEKS' : 'متابعة 4 أسابيع', y);
+  for (let w = 1; w <= 4; w++) {
+    x.textAlign = A_START; F(x, 600, 28); x.fillStyle = INK; x.fillText((en() ? 'Week ' : 'أسبوع ') + w, S0, y + 8);
+    [0, 1, 2].forEach(i => { const bx = en() ? M + 180 + i * 64 : W - M - 180 - 46 - i * 64; x.lineWidth = 2.5; x.strokeStyle = BOXLINE; rrect(x, bx, y - 28, 46, 46, 9); x.stroke(); });
+    x.textAlign = A_END; F(x, 500, 24, true); x.fillStyle = GREY; x.fillText(en() ? 'Weight: ________ kg' : 'الوزن: ________ كجم', endX, y + 8);
+    y += 58;
+  }
+  footer(x); return c.toDataURL('image/png');
+}
+async function drawSheets() {
+  const r = render(), cal = calc(), name = $('uName').value.trim();
+  try { await Promise.all([document.fonts.load('700 40px "Readex Pro"', en() ? 'Plan' : 'خطة'), document.fonts.load('500 30px "IBM Plex Sans Arabic"', en() ? 'Plan' : 'خطة')]); } catch (err) {}
+  $('sheet1').src = drawPlan(name, r); $('sheet2').src = drawWorkout(name, cal);
+  $('sheetsOut').hidden = false;
+  $('sheetsHint').textContent = (r.answered < r.total ? (en() ? "Heads-up: you haven't finished the survey, so the plan sheet is general. Finish it and press the button again. " : 'تنبيه: ما كمّلت الاستبيان، فورقة الخطة طلعت عامة. كمّله واضغط الزر مرة ثانية. ') : '')
+    + (downloadsApi ? (en() ? 'Press "Download" under each sheet, or long-press the image and choose "Save image".' : 'اضغط «نزّل» تحت كل ورقة، أو اضغط مطوّل على الصورة واختر «حفظ الصورة».')
+      : (en() ? 'Long-press each image and choose "Save image", then print it from your phone or at any print shop.' : 'اضغط مطوّل على كل صورة واختر «حفظ الصورة»، وبعدين اطبعها من جوالك أو في أي مكتبة.'));
+}
+$('makeSheets').addEventListener('click', drawSheets);
+
+// download button, where this view allows saving files
+let downloadsApi = null;
+function dataUrlToBlob(u) { const [head, b64] = u.split(','); const bin = atob(b64), arr = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i); return new Blob([arr], { type: head.slice(5).split(';')[0] }); }
+document.querySelectorAll('.dlbtn').forEach(b => b.addEventListener('click', async () => {
+  if (!downloadsApi) return;
+  const which = b.dataset.sheet, name = $('uName').value.trim() || (en() ? 'my' : 'ورقتي');
+  const file = `${name}-${which === '1' ? (en() ? 'plan' : 'خطة') : (en() ? 'workouts' : 'تمارين')}.png`;
+  try { await downloadsApi.save({ filename: file, data: dataUrlToBlob($('sheet' + which).src) }); }
+  catch (e) { if (e && e.code !== 'declined') $('sheetsHint').textContent = en() ? 'Download is not available here. Long-press the image and choose "Save image".' : 'التنزيل مش متاح هنا. اضغط مطوّل على الصورة واختر «حفظ الصورة».'; }
+}));
+if (window.claude && window.claude.use) window.claude.use('downloads').then(api => { downloadsApi = api; document.querySelectorAll('.dlbtn').forEach(b => b.hidden = !api); }).catch(() => {});
+else {
+  // on a normal website a plain download link works
+  downloadsApi = { save: async ({ filename, data }) => { const u = URL.createObjectURL(data), l = document.createElement('a'); l.href = u; l.download = filename; document.body.append(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 3000); return { status: 'saved' }; } };
+  document.querySelectorAll('.dlbtn').forEach(b => b.hidden = false);
+}
+
+// ---------- language, tabs, saved state (kept in this browser only) ----------
+const KEY = 'uni-course-materials-v2';
+let state = {};
+const fields = () => [...document.querySelectorAll('input[id], select[id]')];
+const read = e => e.type === 'radio' ? e.checked : e.value;
+function save() { fields().forEach(e => state[e.id] = read(e)); state.lang = LANG; try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (err) {} }
+function setLang(l) {
+  LANG = l; const root = document.documentElement;
+  root.lang = l; root.dir = l === 'en' ? 'ltr' : 'rtl';
+  document.title = l === 'en' ? 'College life course materials' : 'مواد دورة الحياة الجامعية';
+  $('langBtn').textContent = l === 'en' ? 'العربية' : 'English'; $('langBtn').lang = l === 'en' ? 'ar' : 'en';
+  buildSurvey(); buildStatic(); render(); calc();
+}
+$('langBtn').addEventListener('click', () => { setLang(en() ? 'ar' : 'en'); save(); });
+function pair(a, b, pa, pb) {
+  const set = first => { $(a).setAttribute('aria-pressed', first); $(b).setAttribute('aria-pressed', !first); $(pa).hidden = !first; $(pb).hidden = first; state['tab-' + a] = first; save(); };
+  $(a).addEventListener('click', () => set(true)); $(b).addEventListener('click', () => set(false));
+  return set;
+}
+function start(data) {
+  let saved = data && Object.keys(data).length ? data : null;
+  if (!saved) { try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (err) {} }
+  state = saved || {};
+  LANG = state.lang === 'en' ? 'en' : 'ar';
+  buildSurvey();
+  fields().forEach(e => { if (e.id in state) { if (e.type === 'radio') e.checked = !!state[e.id]; else e.value = state[e.id]; } });
+  setLang(LANG);
+  const setWorkout = pair('tabGym', 'tabHome', 'gym', 'home'), setPlan = pair('tabCut', 'tabBulk', 'cut', 'bulk');
+  if (state['tab-tabGym'] === false) setWorkout(false);
+  if (state['tab-tabCut'] === false) setPlan(false);
+  const refresh = () => { save(); render(); calc(); };
+  document.addEventListener('input', refresh); document.addEventListener('change', refresh);
+}
+const hot = window.claude && window.claude.hot;
+if (hot && hot.snapshot) hot.snapshot(() => state);
+if (hot && hot.ready) hot.ready(start); else start((hot && hot.data) || {});
+</script>
+</body>
+</html>
