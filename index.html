@@ -186,9 +186,14 @@ dd { margin: 0; color: var(--soft); }
 
 <!-- books -->
 <section id="english">
-  <h2><small>03</small>4000 Essential English Words</h2>
-  <p class="lead"><span class="ar">6 كتب متدرجة. لو مش متأكد من مستواك ابدأ من الأول. الصوتيات ملفات مضغوطة تفكها بعد التنزيل.</span><span class="en">Six graded books. Not sure of your level? Start with book 1. The audio comes as compressed files you unzip after downloading.</span></p>
+  <h2><small>03</small><span dir="ltr">4000 Essential English Words</span></h2>
+  <p class="lead"><span class="ar">6 كتب متدرجة، وكل كتاب يجي معه ملفاته الصوتية. لو مش متأكد من مستواك ابدأ من الأول.</span><span class="en">Six graded books, each with its own audio. Not sure of your level? Start with book 1.</span></p>
   <div class="books" id="books"></div>
+  <div class="card" style="margin-top:16px">
+    <h3><span class="ar">ما تقدر تدفع قيمة الكتب؟</span><span class="en">Can't afford the books?</span></h3>
+    <p><span class="ar">راسلني على إيميلي، والرسالة بتطلع لك جاهزة.</span><span class="en">Email me. The message is written for you already.</span></p>
+    <div class="btns"><a class="btn" id="mailBtn" href="mailto:ahmedalashmuri@gmail.com"><span class="ar">راسلني</span><span class="en">Email me</span> · ahmedalashmuri@gmail.com</a></div>
+  </div>
 </section>
 
 <!-- workout -->
@@ -251,7 +256,7 @@ dd { margin: 0; color: var(--soft); }
       </ul>
     </div>
     <div class="card">
-      <h3><span class="ar">مثال يوم (حوالي 1,800 سعرة)</span><span class="en">Sample day (about 1,800 kcal)</span></h3>
+      <h3 id="cutTitle"></h3>
       <div class="scroll"><table id="cutDay"></table></div>
       <p class="note"><span class="ar">بدّل المشروبات المحلاة (Teh tarik و Milo ais) بماء أو شاي بدون سكر. هذه لحالها توفر لك 200 إلى 400 سعرة في اليوم.</span><span class="en">Swap sweet drinks (teh tarik, Milo ais) for water or unsweetened tea. That alone saves 200 to 400 kcal a day.</span></p>
     </div>
@@ -281,7 +286,7 @@ dd { margin: 0; color: var(--soft); }
       </ul>
     </div>
     <div class="card">
-      <h3><span class="ar">مثال يوم (حوالي 2,900 سعرة)</span><span class="en">Sample day (about 2,900 kcal)</span></h3>
+      <h3 id="bulkTitle"></h3>
       <div class="scroll"><table id="bulkDay"></table></div>
       <p class="note"><span class="ar">لو شهيتك ضعيفة، اشرب سعراتك: حليب مع موز وشوفان وزبدة فول سوداني في الخلاط يعطيك 600 سعرة في كوب.</span><span class="en">Low appetite? Drink your calories: milk, banana, oats and peanut butter in a blender gives you 600 kcal in one glass.</span></p>
     </div>
@@ -473,14 +478,17 @@ const HOME = {
   A: [['عقلة', 'Pull-up', '3 × أكثر عدد', '3 × max reps', '2 د', '2 min'], ['ضغط أرضي', 'Push-up', '3 × 10–15', '3 × 10–15', '90 ث', '90 s'], ['سكوات بوزن الجسم', 'Bodyweight squat', '3 × 15–20', '3 × 15–20', '90 ث', '90 s'], ['رفع ركب وأنت معلق', 'Hanging knee raise', '3 × 10', '3 × 10', '60 ث', '60 s']],
   B: [['عقلة بقبضة معكوسة', 'Chin-up', '3 × أكثر عدد', '3 × max reps', '2 د', '2 min'], ['ضغط والرجول مرفوعة', 'Decline push-up', '3 × 8–12', '3 × 8–12', '90 ث', '90 s'], ['طعن', 'Lunges', '3 × 10 لكل رجل', '3 × 10 each leg', '90 ث', '90 s'], ['تعليق ثابت', 'Dead hang', '3 × 20–30 ث', '3 × 20–30 s', '60 ث', '60 s'], ['بلانك', 'Plank', '3 × 30–45 ث', '3 × 30–45 s', '60 ث', '60 s']],
 };
-const BOOKS = [
-  ['1eIE-cinzCFTeMsUmrdUdTiWeI8-1DIZ2', '1Kc9G39SYXIskVXx7EpN1GUoJFbXnIbGv'],
-  ['1n79kEEQanU1Dse1eHio0pVxiDEhZYhpv', '1DXGMaOs8_x82wvYgTUMy5EkzN36NWEsO'],
-  ['1n-XHL0rD9bMyH_rdpLOCSLJR620wbx0r', '1uTbn4Dlwn69IcH0s_b78LCCgDGFlQAgA'],
-  ['1gs3AaO-Kb0X2jc5dnqWjsEYtYRkT8muB', '1XamSAgBjr0Rz8AAnUvDZ28ZOMiI5z7cg'],
-  ['1UXCyu9MIdoJ-IHxFZStxT3rJpUzfa9Mk', '14AZL0fR1gHEQQDyeoWaZffLtjpUVkZiK'],
-  ['1JE9PnOu-dV8Xu6HsLVPy2tBGDY9sffmH', '1S6EfNCIlLPXqzwumD6VhowTWaN3rA3II'],
-];
+const GYM_F = {
+  A: [['هيب ثرست', 'Hip thrust', '3 × 10–12', '3 × 10–12', '2 د', '2 min'], ['سكوات بالدمبل (Goblet)', 'Goblet squat', '3 × 10–12', '3 × 10–12', '90 ث', '90 s'], ['سحب عالي', 'Lat pulldown', '3 × 10–12', '3 × 10–12', '90 ث', '90 s'], ['ضغط كتف بالدمبل', 'Dumbbell shoulder press', '3 × 10–12', '3 × 10–12', '90 ث', '90 s'], ['بلانك', 'Plank', '3 × 30–45 ث', '3 × 30–45 s', '60 ث', '60 s']],
+  B: [['ديدلفت روماني بالدمبل', 'Dumbbell Romanian deadlift', '3 × 10–12', '3 × 10–12', '2 د', '2 min'], ['طعن للخلف', 'Reverse lunges', '3 × 10 لكل رجل', '3 × 10 each leg', '90 ث', '90 s'], ['سحب أرضي جالس', 'Seated row', '3 × 12', '3 × 12', '90 ث', '90 s'], ['ركلة خلفية بالكيبل', 'Cable glute kickback', '3 × 12 لكل رجل', '3 × 12 each leg', '60 ث', '60 s'], ['ضغط صدر مائل بالدمبل', 'Incline dumbbell press', '3 × 10–12', '3 × 10–12', '90 ث', '90 s']],
+};
+const HOME_F = {
+  A: [['جسر الأرداف', 'Glute bridge', '3 × 15–20', '3 × 15–20', '60 ث', '60 s'], ['سكوات بوزن الجسم', 'Bodyweight squat', '3 × 15–20', '3 × 15–20', '90 ث', '90 s'], ['ضغط على الركب', 'Knee push-up', '3 × 8–12', '3 × 8–12', '90 ث', '90 s'], ['نزول بطيء من العقلة', 'Slow pull-up negative', '3 × 5 (5 ث نزول)', '3 × 5 (5 s down)', '2 د', '2 min'], ['بلانك', 'Plank', '3 × 30–45 ث', '3 × 30–45 s', '60 ث', '60 s']],
+  B: [['طعن للخلف', 'Reverse lunges', '3 × 10 لكل رجل', '3 × 10 each leg', '90 ث', '90 s'], ['جسر برجل وحدة', 'Single-leg glute bridge', '3 × 10 لكل رجل', '3 × 10 each leg', '60 ث', '60 s'], ['تعليق ثابت', 'Dead hang', '3 × 15–25 ث', '3 × 15–25 s', '60 ث', '60 s'], ['رفع ركب وأنتِ معلقة', 'Hanging knee raise', '3 × 8', '3 × 8', '60 ث', '60 s'], ['بلانك جانبي', 'Side plank', '3 × 20–30 ث لكل جهة', '3 × 20–30 s each side', '60 ث', '60 s']],
+};
+const plans = () => fem() ? { gym: GYM_F, home: HOME_F } : { gym: GYM, home: HOME };
+const BOOK_URL = i => 'https://www.amazon.com/s?k=' + encodeURIComponent('4000 Essential English Words ' + i);
+const BOOKS = [1, 2, 3, 4, 5, 6];
 const FOOD = [
   ['صدر دجاج مشوي', 'Grilled chicken breast', '100 غ', '100 g', '165', '31'], ['فخذ دجاج مقلي (Ayam goreng)', 'Fried chicken thigh (ayam goreng)', 'قطعة', '1 piece', '250–300', '20'], ['أرز أبيض مطبوخ', 'Cooked white rice', 'كوب', '1 cup', '205', '4'],
   ['Nasi lemak عادي', 'Plain nasi lemak', 'طبق', '1 plate', '400–650', '13'], ['Nasi goreng', 'Nasi goreng', 'طبق', '1 plate', '600–750', '18'], ['Mee goreng', 'Mee goreng', 'طبق', '1 plate', '550–700', '16'], ['Nasi ayam', 'Nasi ayam', 'طبق', '1 plate', '600', '25'],
@@ -495,6 +503,20 @@ const CUT_DAY = [
   ['عشاء', 'Dinner', 'صدر دجاج 120غ، نص كوب أرز، سلطة بملعقة زيت', '120 g chicken breast, ½ cup rice, salad with 1 tbsp oil', '420'],
   ['قبل النوم', 'Before bed', 'كوب حليب، تمرتين', '1 glass of milk, 2 dates', '210'],
 ];
+const CUT_DAY_F = [
+  ['فطور', 'Breakfast', 'بيضتين مسلوقة، شريحة توست، موزة', '2 boiled eggs, 1 slice of toast, a banana', '330'],
+  ['غداء', 'Lunch', 'صدر دجاج مشوي 120غ، ثلاثة أرباع كوب أرز، خضار', '120 g grilled chicken breast, ¾ cup rice, vegetables', '385'],
+  ['وجبة خفيفة', 'Snack', 'علبة تونة بالماء، شريحة توست', '1 can tuna in water, 1 slice of toast', '185'],
+  ['عشاء', 'Dinner', 'صدر دجاج 100غ، نص كوب أرز، سلطة بملعقة صغيرة زيت', '100 g chicken breast, ½ cup rice, salad with 1 tsp oil', '330'],
+  ['قبل النوم', 'Before bed', 'كوب حليب، تمرة', '1 glass of milk, 1 date', '175'],
+];
+const BULK_DAY_F = [
+  ['فطور', 'Breakfast', 'شوفان 60غ بكوب حليب، موزة، ملعقة زبدة فول سوداني', '60 g oats in a glass of milk, a banana, 1 tbsp peanut butter', '575'],
+  ['غداء', 'Lunch', 'صدر دجاج 120غ، كوب ونص أرز، خضار', '120 g chicken breast, 1½ cups rice, vegetables', '540'],
+  ['وجبة خفيفة', 'Snack', 'شريحتين توست بملعقة زبدة فول سوداني، كوب حليب', '2 slices toast with 1 tbsp peanut butter, a glass of milk', '395'],
+  ['عشاء', 'Dinner', 'Nasi ayam', 'Nasi ayam', '600'],
+  ['قبل النوم', 'Before bed', 'بيضتين مسلوقة، تمرتين', '2 boiled eggs, 2 dates', '230'],
+];
 const BULK_DAY = [
   ['فطور', 'Breakfast', 'شوفان 80غ بكوب حليب، موزة، ملعقتين زبدة فول سوداني', '80 g oats in a glass of milk, a banana, 2 tbsp peanut butter', '750'],
   ['غداء', 'Lunch', 'صدر دجاج 150غ، كوبين أرز، خضار', '150 g chicken breast, 2 cups rice, vegetables', '700'],
@@ -502,7 +524,6 @@ const BULK_DAY = [
   ['عشاء', 'Dinner', 'Nasi ayam أو فخذ دجاج مع كوب ونص أرز', 'Nasi ayam, or a chicken thigh with 1½ cups rice', '650'],
   ['قبل النوم', 'Before bed', '3 بيض مسلوق، 3 تمرات', '3 boiled eggs, 3 dates', '300'],
 ];
-const dl = id => `https://drive.google.com/uc?export=download&id=${id}`;
 
 // ---------- build ----------
 function table(head, rows) { const tb = el('table', {}, [el('tr', {}, head.map(h => el('th', { text: h })))]); rows.forEach(r => tb.append(el('tr', {}, r.map(c => c instanceof Node ? el('td', {}, [c]) : el('td', { text: c }))))); return tb; }
@@ -512,17 +533,20 @@ function dayCard(title, rows) {
   return el('div', { class: 'card' }, [el('h3', { text: (en() ? 'Day ' : 'اليوم ') + title }), el('div', { class: 'scroll' }, [table(head, body)])]);
 }
 function buildStatic() {
-  $('books').replaceChildren(...BOOKS.map(([pdf, audio], i) => el('div', { class: 'book' }, [
-    el('img', { src: `book${i + 1}.jpg`, alt: `Cover of 4000 Essential English Words, book ${i + 1}`, width: '184', height: '282' }),
-    el('a', { class: 'btn', href: dl(pdf), rel: 'noopener', text: en() ? `Download book ${i + 1}` : `نزّل الكتاب ${i + 1}` }),
-    el('a', { class: 'btn ghost', href: dl(audio), rel: 'noopener', text: en() ? 'Download audio' : 'نزّل الصوتيات' }),
+  $('books').replaceChildren(...BOOKS.map(i => el('div', { class: 'book' }, [
+    el('img', { src: `book${i}.jpg`, alt: `Cover of 4000 Essential English Words, book ${i}`, width: '184', height: '282' }),
+    el('a', { class: 'btn', href: BOOK_URL(i), target: '_blank', rel: 'noopener', text: en() ? `Buy book ${i} on Amazon` : `اشترِ الكتاب ${i} من أمازون` }),
   ])));
-  $('gym').replaceChildren(dayCard('A', GYM.A), dayCard('B', GYM.B));
-  $('home').replaceChildren(dayCard('A', HOME.A), dayCard('B', HOME.B));
+  const P = plans();
+  $('gym').replaceChildren(dayCard('A', P.gym.A), dayCard('B', P.gym.B));
+  $('home').replaceChildren(dayCard('A', P.home.A), dayCard('B', P.home.B));
   const mealHead = en() ? ['Meal', 'What to eat', 'kcal'] : ['الوجبة', 'أيش تاكل', 'السعرات'];
-  $('cutDay').replaceWith(Object.assign(table(mealHead, CUT_DAY.map(r => en() ? [r[1], r[3], r[4]] : [r[0], r[2], r[4]])), { id: 'cutDay' }));
-  $('bulkDay').replaceWith(Object.assign(table(mealHead, BULK_DAY.map(r => en() ? [r[1], r[3], r[4]] : [r[0], r[2], r[4]])), { id: 'bulkDay' }));
+  $('cutDay').replaceWith(Object.assign(table(mealHead, (fem() ? CUT_DAY_F : CUT_DAY).map(r => en() ? [r[1], r[3], r[4]] : [r[0], r[2], r[4]])), { id: 'cutDay' }));
+  $('bulkDay').replaceWith(Object.assign(table(mealHead, (fem() ? BULK_DAY_F : BULK_DAY).map(r => en() ? [r[1], r[3], r[4]] : [r[0], r[2], r[4]])), { id: 'bulkDay' }));
   $('foodTable').replaceWith(Object.assign(table(en() ? ['Food', 'Portion', 'kcal', 'Protein (g)'] : ['الأكل', 'الكمية', 'السعرات', 'البروتين (غ)'], FOOD.map(r => en() ? [r[1], r[3], r[4], r[5]] : [r[0], r[2], r[4], r[5]])), { id: 'foodTable' }));
+  const dayTitle = n => en() ? `Sample day (about ${n} kcal)` : `مثال يوم (حوالي ${n} سعرة)`;
+  $('cutTitle').textContent = dayTitle(fem() ? '1,400' : '1,800');
+  $('bulkTitle').textContent = dayTitle(fem() ? '2,300' : '2,900');
   $('socials').replaceChildren(...SOCIALS.map(([k, href, ar, e]) => social(k, href, en() ? e : ar)));
   $('uName').placeholder = en() ? 'e.g. Ahmed' : 'مثلاً: أحمد';
   $('sheet1').alt = en() ? 'Plan sheet: your name, what to work on, and a four-week daily listening table' : 'ورقة الخطة: اسمك، الأشياء اللي تشتغل عليها، وجدول استماع يومي لأربع أسابيع';
@@ -675,7 +699,7 @@ function drawPlan(name, r) {
   footer(x); return c.toDataURL('image/png');
 }
 function drawWorkout(name, cal) {
-  const [c, x] = sheet(), home = $('tabHome').getAttribute('aria-pressed') === 'true', plan = home ? HOME : GYM;
+  const [c, x] = sheet(), home = $('tabHome').getAttribute('aria-pressed') === 'true', plan = home ? plans().home : plans().gym;
   topline(x, home ? (en() ? 'HOME WORKOUTS · PULL-UP BAR' : 'تمارين البيت · بار العقلة') : (en() ? 'GYM WORKOUTS' : 'تمارين الجيم'), en() ? 'Sheet 2 of 2' : 'ورقة 2 من 2');
   if (name) bigname(x, en() ? name + "'s " : 'تمارين ', en() ? 'workouts' : name, 250);
   else bigname(x, en() ? 'My ' : 'تماريني ', en() ? 'workouts' : 'الأسبوعية', 250);
@@ -712,6 +736,14 @@ async function drawSheets() {
       : (en() ? 'Long-press each image and choose "Save image", then print it from your phone or at any print shop.' : 'اضغط مطوّل على كل صورة واختر «حفظ الصورة»، وبعدين اطبعها من جوالك أو في أي مكتبة.'));
 }
 $('makeSheets').addEventListener('click', drawSheets);
+$('mailBtn').addEventListener('click', () => {
+  const name = $('uName').value.trim();
+  const subject = en() ? 'Request: 4000 Essential English Words books' : 'طلب كتب 4000 Essential English Words';
+  const body = en()
+    ? `Hello Ahmed,\n\nMy name is ${name || '...'}. I attended (or heard about) your course, and I can't afford the 4000 Essential English Words books right now. Could you help me get them?\n\nThank you.`
+    : `السلام عليكم أستاذ أحمد،\n\nأنا ${name || '...'}، وما أقدر أدفع قيمة كتب 4000 Essential English Words حالياً. ممكن تساعدني أحصل عليها؟\n\nوشكراً لك.`;
+  $('mailBtn').href = 'mailto:ahmedalashmuri@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+});
 
 // download button, where this view allows saving files
 let downloadsApi = null;
@@ -760,7 +792,7 @@ function start(data) {
   const setWorkout = pair('tabGym', 'tabHome', 'gym', 'home'), setPlan = pair('tabCut', 'tabBulk', 'cut', 'bulk');
   if (state['tab-tabGym'] === false) setWorkout(false);
   if (state['tab-tabCut'] === false) setPlan(false);
-  const refresh = () => { save(); render(); calc(); };
+  const refresh = e => { save(); if (e && e.target && e.target.id === 'uSex') buildStatic(); render(); calc(); };
   document.addEventListener('input', refresh); document.addEventListener('change', refresh);
 }
 const hot = window.claude && window.claude.hot;
